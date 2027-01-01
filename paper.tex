@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Binf}{B_\infty}
+\newcommand{\eps}{\varepsilon}
+\hypersetup{pdftitle={Signed prefixes in the real cube over long finite horizons},pdfauthor={Qingyong Liu}}
+\title{Signed prefixes in the real cube\\over long finite horizons}
+\author{Qingyong Liu\\\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{1 January 2027 \quad v1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every prescribed sequence of $n$ vectors in $[-1,1]^d$
+admits signs keeping all prefix sums within $350\sqrt d$ in maximum norm
+when $\log n\le d/(4\log(e+4d))$. The main ingredient is a probability
+density built from a convex conjugate with a shared constraint on its
+dual coordinates. It has uniformly bounded curvature at the signing scale
+and exponentially little mass outside a fixed cube. A section estimate
+for the Banaszczyk transform then gives the result by backward recursion.
+\end{abstract}
+
+\section{The signing bound}
+Let $n,d\ge1$ be integers. The order of the vectors is fixed.
+Write $\Binf=[-1,1]^d$ and
+\[
+ D(v_1,\ldots,v_n)=\min_{\eps\in\{-1,1\}^n}
+ \max_{0\le k\le n}\left\|\sum_{i\le k}\eps_i v_i\right\|_\infty .
+\]
+Here $\|\cdot\|_\infty$ is the maximum absolute coordinate and logs are natural.
+\begin{theorem}\label{thm:main}
+For every sequence $v_1,\ldots,v_n\in\Binf$,
+\[
+ \log n\le\frac{d}{4\log(e+4d)}
+ \quad\Longrightarrow\quad D(v_1,\ldots,v_n)\le350\sqrt d .
+\]
+\end{theorem}
+This is an offline existence theorem. We use the whole sequence to
+decide which signs are feasible. The argument gives no uniform bound of
+order $\sqrt d$ for unrestricted $n$.
+
+\paragraph{Comparison with earlier work.}
+For fixed inputs, Altschuler and Tikhomirov \cite[Corollary 1.3]{AT}
+obtain online prefix bounds of order $\sqrt d$ up to lengths
+$\exp(c_\eta d/\log^{2+\eta}(ed))$ for each fixed $\eta>0$.
+Hmadi \cite[Corollary 3.6]{H} obtains the online range
+$\exp(cd/\log^2(ed))$. Both results give existence as well.
+Theorem~\ref{thm:main} enlarges that length range for the existence
+question. In contrast with the one-dimensional compact potentials
+studied in \cite[Section 6]{H}, our density has full support and
+couples the coordinates. The freedom to reorder vectors in the
+Steinitz problem \cite{PW} is absent here.
+
+\paragraph{Proof strategy.}
+We adapt the convex transform used in Gaussian vector balancing
+\cite{B,S} to a log-concave law. A step discards short chords but
+expands longer ones. Section~2 shows that the expansion offsets the
+loss when the law is sufficiently flat along the step. We intersect
+with a fixed cube after each step, so the price per step is at most
+the mass outside that cube. Section~3 constructs a law for which
+this price is exponentially small in $d/\log(e+4d)$.
+
+For completeness we record elementary bounds. The example below
+shows that the order in $d$ is sharp over the stated range, since
+$n=d$ is allowed for all sufficiently large $d$.
+\begin{proposition}\label{prop:basic}
+For every input, $D\le\min(n,2d)$. For $d=1$, $D\le1$.
+For each $d$ there is an input of length at most $d$ with
+$D\ge\sqrt{d/2}$. The lower bound improves to $\sqrt d$ for powers of two.
+\end{proposition}
+\begin{proof}
+Process one vector at a time, introducing its coefficient at zero.
+Keep the sum with these real coefficients equal to zero. Once a
+coefficient reaches $1$ or $-1$, never move it again. If the columns
+of the interior coefficients are dependent, move along a nonzero
+dependence until a coefficient reaches an endpoint. This leaves at
+most $d$ interior coefficients at the end of each stage. Round those
+remaining at the end arbitrarily. At the end of stage $k$ the sum of
+the first $k$ terms was zero. At most $d$ of those coefficients could
+subsequently change, each by at most two. The bound by $n$ is immediate.
+In dimension one choose each sign to oppose the previous sum. The new
+absolute value is the absolute difference between the old magnitude
+and $|v_i|$, hence is at most one by induction.
+
+Let $m$ be the largest power of two at most $d$. Starting with $(1)$
+and replacing $H$ by $\left(\begin{smallmatrix}H&H\\ H&-H\end{smallmatrix}\right)$
+gives a matrix with entries $\pm1$ and $H\T H=m I_m$, by block
+multiplication. Append zero coordinates to its columns. For every
+signing the final sum has Euclidean norm $m$ on the first $m$ coordinates,
+so its maximum coordinate magnitude is at least $\sqrt m$.
+\end{proof}
+
+\section{A convex operation and quantitative control of short sections}
+For a compact convex set $A$ put
+\[
+ A\ominus[-v,v]=\{x:x+v,x-v\in A\},\qquad
+ S_v A=(A\ominus[-v,v])+[-2v,2v].
+\]
+Here $[-v,v]$ is a segment and $+$ is the Minkowski sum. For $v\ne0$
+write $x=y+tv$ with $y\perp v$. A nonempty section $[a,b]$ of $A$ in
+the $t$ coordinate has half-length $h=(b-a)/2$. Its new section is empty
+for $h<1$, and is $[a-1,b+1]$ for $h\ge1$. The latter is the union of
+the two translated sections. Consequently
+\begin{equation}\label{eq:inner}
+ S_vA\subseteq(A-v)\cup(A+v).
+\end{equation}
+The operation preserves convexity and central symmetry about zero.
+For $v=0$ it is the identity.
+
+We recall the marginal property of Pr\'ekopa in the form we need.
+A nonnegative function is log-concave if its value at
+$(1-\theta)x+\theta y$ is at least $f(x)^{1-\theta}f(y)^\theta$ for
+$0<\theta<1$.
+\begin{lemma}\label{lem:pre}
+For a bounded, compactly supported log-concave function, integrating
+over any subset of the coordinates preserves log-concavity.
+\end{lemma}
+\begin{proof}
+It suffices to integrate one coordinate. Denote the sections at two
+points and their interpolant by $f,g,h$, respectively. If $F=\int f$
+or $G=\int g$ vanishes there is nothing to prove. On the interiors of
+their positive intervals the first two sections are continuous and
+positive, since their logarithms are finite concave functions there.
+Match the distribution functions of $f/F$ and $g/G$ to obtain an
+increasing map $T$ with $T'=Gf/(Fg(T))$. Changing variables on the
+image of $x\mapsto (1-\theta)x+\theta T(x)$ gives
+\[
+ \int h\ \ge\int f(x)^{1-\theta}g(T(x))^\theta
+             (1-\theta+\theta T'(x))\dd x
+ \ \ge F^{1-\theta}G^\theta .
+\]
+The last step uses $1-\theta+\theta T'\ge (T')^\theta$.
+Endpoint values do not affect the integrals.
+\end{proof}
+
+\begin{lemma}[Section estimate]\label{lem:section}
+Let $\mu$ have positive log-concave density proportional to
+$e^{-\Psi}$ on $\R^d$, with $\Psi$ differentiable. Suppose, for the
+particular step $v\ne0$, that
+\[
+ \Psi(x+tv)\le \Psi(x)+t\ip{\nabla\Psi(x)}v+\kappa t^2/2
+ \quad(x\in\R^d,\ t\in\R),\qquad 0<\kappa\le1/100.
+\]
+If $\mu(A)\ge .99$ for a compact convex $A$, and $\Delta$ is the mass
+of its sections of half-length less than one, then
+$\mu(S_v A)\ge\mu(A)+\Delta/10$.
+\end{lemma}
+\begin{proof}
+Write $G(r)$ for the mass of the points of $A$ on sections with
+$h(y)\ge r$. The upper endpoint is concave and the lower endpoint
+convex in $y$, by taking convex combinations inside $A$. Thus $h$ is
+concave, and the condition $x\in A,\ 0\le r\le h(y)$ is jointly convex.
+Lemma~\ref{lem:pre} makes $G$ log-concave.
+
+On almost every line the unnormalized density $q(t)=e^{-\Psi(y+tv)}$
+is integrable. The tangent bound, integrated about an arbitrary $t$ by
+completing the square, gives $\int q\ge\sqrt{2\pi/\kappa}\sup q$.
+A section of length less than $12$ therefore occupies at most
+$12\sqrt{\kappa/(2\pi)}<1/2$ of that line's mass. Its mass is bounded
+by the mass omitted on the same line. The line parametrization has constant Jacobian $\|v\|_2$. Integration gives
+$G(0)-G(6)\le1-G(0)$, whence $G(6)\ge.98$. Log-concavity gives, for
+$1\le j\le5$,
+\[
+ G(j)-G(j+1)\ge G(j)\frac{G(0)-G(1)}{G(0)}\ge .98\Delta .
+\]
+Indeed, the ratios $G(j+1)/G(j)$ are nonincreasing.
+
+For a section $[a,b]$ of midpoint $m$ the function
+$q(m+t)e^{\kappa t^2/2}$ is log-convex, by the tangent inequality,
+and hence convex. Its two values at opposite arguments have
+nondecreasing sum as the absolute argument increases. For $0\le u\le1$,
+\[
+ \int_a^b q(t)\dd t
+ \le h e^{\kappa(h+u)^2/2}\big(q(a-u)+q(b+u)\big).
+\]
+Integrate over $u$. For $j\le h<j+1$, $1\le j\le5$, the gain is at
+least $e^{-49\kappa/2}/(j+1)$ times the old mass. The five classes
+together gain at least
+$.98e^{-49/200}(29/20)\Delta>1.1\Delta$. The loss is $\Delta$,
+and the other sections do not decrease.
+\end{proof}
+
+\begin{corollary}\label{cor:clip}
+Suppose $Q$ is a symmetric compact convex body of $\mu$-mass $1-\delta$
+and every nonzero step $v_i/L$ satisfies Lemma~\ref{lem:section}'s
+curvature bound. If $(n+1)\delta\le .01$, there is a signing with
+all prefix sums in $LQ$.
+\end{corollary}
+\begin{proof}
+Starting with $A_n=Q$ put $A_{i-1}=Q\cap S_{v_i/L}A_i$ in decreasing
+order. Each step loses at most $\delta$, so the lemma applies throughout.
+By symmetry about zero and convexity $0\in A_0$. Starting there, use
+\eqref{eq:inner} to choose a sign moving into $A_i$ at step $i$.
+\end{proof}
+
+\section{A density with a shared curvature budget}
+We first construct the density. Put $D_0=4d$, $H=\log(e+D_0)$ and
+\[
+ F(p)=p^2-(|p|-H)_+^2+(|p|-D_0)_+^2,\qquad
+ J''(p)=\frac8{1+F(p)},\qquad J(0)=J'(0)=0 .
+\]
+Here $0<H<D_0$ for every $d\ge1$. The function $F$ is even, convex and continuously differentiable, with
+$0\le F(p)\le p^2$. On $[H,D_0]$ it is $2Hp-H^2$.
+In particular
+\[
+ R=J'(+\infty)\le8\left(\frac\pi2+
+      \frac{\log(D_0/H)}H+\frac\pi2\right)\le8(\pi+1)
+\]
+by integrating on the three intervals, using $F(p)\ge Hp$ in the
+middle and $F(p)\ge(p-D_0)^2$ on the last.
+
+\begin{lemma}\label{lem:density}
+Let
+\[
+ K=\{p\in\R^d:\ \textstyle\sum_j F(p_j)\le4d\},\qquad
+ \Psi(x)=\max_{p\in K}\left(\ip{x}{p}-\sum_j J(p_j)\right).
+\]
+This even convex function is differentiable and satisfies
+\begin{equation}\label{eq:curv}
+ \Psi(x+w)\le\Psi(x)+\ip{\nabla\Psi(x)}w+\frac{5d}{16}\norm w_\infty^2 .
+\end{equation}
+The probability measure $\mu$ proportional to $e^{-\Psi}$ exists and
+satisfies
+\[
+ \mu\{\norm x_\infty>R+1\}\le
+ \min\left\{\frac1{27},\ \frac{7d}{30}\exp\left(-\frac{d}{2H}\right)\right\}.
+\]
+\end{lemma}
+\begin{proof}
+The maximizer $p=p(x)$ is unique by strict convexity of $J$, and is
+continuous by compactness of $K$ and uniqueness. The difference
+$\Psi(x+w)-\Psi(x)$ lies between $\ip{p(x)}w$ and $\ip{p(x+w)}w$,
+so $\nabla\Psi=p$. On $K$, Cauchy--Schwarz gives
+\[
+ \sum_j J''(p_j)z_j^2\ge\frac{8}{5d}\norm z_1^2 .
+\]
+Integrate on the segment between the maximizers and use the
+first-order optimality inequality at $p(x)$. The error in the tangent
+bound is at most $\sup_{r\ge0}(\norm w_\infty r-4r^2/(5d))$,
+which proves \eqref{eq:curv}.
+
+For $t\ge0$ introduce the scalar functions
+\[
+ \phi_t(x)=\sup_{p\in\R}(xp-J(p)-tF(p)),\qquad
+ Z_a(t)=\int_\R e^{-a\phi_t(x)}\dd x,\quad a\in\{1,1/2\}.
+\]
+For $t>0$ the maximizing $p$ is determined by
+$x=J'(p)+tF'(p)$. At $t=0$ this holds for $|x|<R$, and
+$\phi_0=+\infty$ elsewhere. Indeed, at the maximizing point
+\[
+ \phi_t(x)=8\int_0^p\frac{u\dd u}{1+F(u)}
+                 +t\big(pF'(p)-F(p)\big)\ge4\log(1+p^2),
+\]
+so the value diverges at the endpoints for $t=0$.
+We take $e^{-\infty}=0$. The inverse $p=\phi_t'(x)$ is locally
+absolutely continuous in the interior. Almost everywhere
+\[
+ \phi_t''(x)=\frac1{J''(p)+tF''(p)}
+      \le \frac{1+F(p)}8\le\frac{1+p^2}8.
+\]
+All second moments of $p$ used below are integrable. Indeed
+$\dd x/\dd p\le8+2t$ and $(1+p^2)^{1-4a}$ is integrable.
+Also $p e^{-a\phi_t}\to0$ at each endpoint. Under the normalized
+density $e^{-a\phi_t}/Z_a(t)$, integration by parts gives
+\[
+ a\E_a p^2=\E_a\phi_t'',\qquad
+ \E_a F(p)\le\E_a p^2\le\frac1{8a-1}.
+\]
+Comparison of the maximizers at nearby parameters gives
+$\partial_t\phi_t=-F(p)$ for $t>0$. The increasing limit of
+$\phi_t$ as $t\downarrow0$ is $\phi_0$ by the defining supremum. For fixed $t>0$, the bound on $\dd x/\dd p$ also gives a locally uniform upper bound on $Z_a(t)$.
+Integrating the nonnegative derivative of $e^{-a\phi_t}$ and using
+Tonelli's theorem down to $t=0$ therefore gives
+\begin{equation}\label{eq:Z}
+ Z_a(t)\le Z_a(0)e^{at/(8a-1)},\qquad
+ Z_{1/2}(t)\le2Z_1(t).
+\end{equation}
+Indeed, $Z_a$ is absolutely continuous on bounded parameter intervals with $Z_a'\le aZ_a/(8a-1)$ almost everywhere. The second inequality uses $\phi_t(2x)\ge2\phi_t(x)$.
+
+Write $g_t(x)=\exp(-4dt-\sum_j\phi_t(x_j))$. We claim
+$e^{-\Psi(x)}=\sup_{t\ge0}g_t(x)$. One direction follows on restricting
+the scalar suprema to $p\in K$. For equality, the unconstrained
+maximizers $p_j(t)$ for $t>0$ depend continuously on $t$ and shrink
+in absolute value to zero as $t\to\infty$. If their limiting vector
+at zero belongs to $K$, take $t=0$. Otherwise some $t>0$ gives
+$\sum F(p_j(t))=4d$, at which the constraint penalty vanishes.
+This argument includes the case of a diverging coordinate at zero.
+
+Let $N=\int e^{-\Psi}$. Pointwise, with $p_j=p_j(t)$,
+\[
+ g_0\le\sup_t g_t\le g_0+
+       \int_0^\infty g_t\sum_j F(p_j)\dd t .
+\]
+For $t>0$ we have $g_t'=g_t(\sum_j F(p_j)-4d)$, where the prime denotes the parameter derivative. The inequality follows by bounding the positive part of the derivative, first
+away from zero and then taking the limit. Thus
+\[
+ Z_1(0)^d\le N\le Z_1(0)^d
+ \left(1+\int_0^\infty \frac d7 e^{-(4-1/7)dt}\dd t\right)
+ =\frac{28}{27}Z_1(0)^d .
+\]
+Outside $[-R,R]^d$ only the integral term contributes, proving the
+first tail bound.
+
+Set $P=d/H<D_0$. On $|x_1|>R+1$, testing the scalar supremum at
+$\pm P$ of appropriate sign and using $J(P)\le RP$ gives
+$\phi_t(x_1)\ge P-tF(P)$, with $F(P)\le2HP=2d$.
+Hence
+\[
+ e^{-\phi_t(x_1)}\le e^{-P/2+dt} e^{-\phi_t(x_1)/2}.
+\]
+In the integral term use the $a=1/2$ estimate in this coordinate and
+$a=1$ in all others. By \eqref{eq:Z},
+\[
+ \mu\{|x_1|>R+1\}
+ \le 2e^{-P/2}\left(\frac13+\frac{d-1}7\right)
+       \int_0^\infty e^{-(3-1/7)dt}\dd t
+ =\frac{3d+4}{30d}e^{-P/2}.
+\]
+Summing over coordinates proves the claimed inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use $Q=(R+1)\Binf$ and $L=10\sqrt d$.
+For $d\ge1024$, $H\le2\log d$ and $d\ge20\log^2 d$
+(the ratio $d/\log^2 d$ increases there). Thus $d/(4H)\ge(5/2)\log d$.
+Under the length hypothesis,
+\[
+ (n+1)\frac{7d}{30} e^{-d/(2H)}
+ \le \frac{7d}{15}e^{-d/(4H)}
+ \le \frac{7}{15}d^{-3/2}<.01.
+\]
+Corollary~\ref{cor:clip} gives the bound $10(R+1)\sqrt d<350\sqrt d$.
+For $d<1024$, Proposition~\ref{prop:basic} gives $2d\le64\sqrt d$.
+\end{proof}
+
+\paragraph{Disclosure.}
+OpenAI tools assisted with the mathematical arguments, checks and
+writing. This preprint has not been peer reviewed or formally verified.
+The text is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AT} D. J. Altschuler and K. Tikhomirov.
+Online Beck--Fiala down to logarithmic sparsity.
+\href{https://arxiv.org/abs/2607.14238}{arXiv:2607.14238} (2026).
+\bibitem{B} W. Banaszczyk.
+Balancing vectors and Gaussian measures of $n$-dimensional convex bodies.
+Random Structures \& Algorithms 12 (1998), 351--360.
+\bibitem{H} A. Hmadi. Online balancing of vectors with small coordinates.
+\href{https://arxiv.org/abs/2608.12490}{arXiv:2608.12490} (2026).
+\bibitem{PW} Q. Peng and P. Wu. The Steinitz constant of the real cube
+has order $\sqrt d$. \href{https://hexagonmath.org/2612.07768v2}{Hexagon 2612.07768v2} (2026).
+\bibitem{S} M. Szusterman. Monotonicity of the Gaussian measure under
+Banaszczyk transforms. \href{https://arxiv.org/abs/2510.00842}{arXiv:2510.00842} (2025).
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,20 @@
+{
+  "title": "Signed prefixes in the real cube over long finite horizons",
+  "description": "For every prescribed sequence of n vectors in the real d-dimensional unit cube [−1,1]^d with log n ≤ d/(4 log(e+4d)), we prove that some signing keeps all prefix sums within 350√d in maximum norm. A constrained convex conjugate yields a log-concave density with bounded directional curvature and exponentially small mass outside a fixed cube. We apply a section estimate for the Banaszczyk transform and choose signs by backward recursion. The result is offline and does not settle the unrestricted-length problem.",
+  "creators": [
+    {
+      "name": "Liu, Qingyong",
+      "orcid": "0009-0005-9968-512X"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "version": "v1.0.0",
+  "keywords": [
+    "prefix discrepancy",
+    "vector balancing",
+    "convex geometry",
+    "log-concave measures"
+  ]
+}
